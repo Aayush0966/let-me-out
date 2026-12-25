@@ -1,0 +1,16 @@
+{
+  "name": "let-me-out",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A favicon is trapped in your browser tab. The browser is the puzzle.",
+  "scripts": {
+    "start": "npx --yes http-server -c-1 -p 8123 .",
+    "test": "node test/playthrough.cjs",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright": "*",
+    "pngjs": "^7.0.0"
+  }
+}
