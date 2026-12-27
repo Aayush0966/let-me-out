@@ -293,7 +293,7 @@
       game.style.setProperty('--next', next);
       document.querySelector('meta[name=theme-color]').content = color;
       tab.color = color; tab.face = {};
-      game.classList.toggle('bare', !!def.bare);
+      game.classList.toggle('bare', !!def.bare); game.classList.toggle('racing', !!def.racing);
 
       this.measure();
       this.S = def.unit || clamp(Math.round(Math.min(this.W, this.H * 1.25) / 125), 3, 7);
@@ -476,5 +476,5 @@
     }
   }
 
-  Object.assign(LMO, { h, val, clamp, lerp, tab, Fav, Room, room: null });
+  Object.assign(LMO, { h, val, clamp, lerp, tab, Fav, Speech, Room, room: null });
 }

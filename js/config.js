@@ -9,6 +9,11 @@ window.LMO = {
      are playing on localhost or from a file, because a phone can't reach those. */
   home: 'https://aayush0966.github.io/let-me-out/',
 
+  /* Where the races are run: see server/. Leave it empty when the game and the server share an
+     address, which is how `npm start` and `npm run deploy` do it. Fill it in when the game is on a
+     static host and the server is somewhere else, like 'https://let-me-out.you.workers.dev'. */
+  server: '',
+
   /* The colour behind each level, in order. The last one is the ending. */
   colors: [
     '#FF6B57', '#FF9CCB', '#5BE3A6', '#6CC7FF', '#FF9E2C', '#C6EE3E', '#B9A3FF',

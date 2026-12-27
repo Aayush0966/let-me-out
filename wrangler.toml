@@ -1,0 +1,15 @@
+# Puts the game and its races on Cloudflare's free plan:  npm run deploy
+name = "let-me-out"
+main = "server/worker.mjs"
+compatibility_date = "2026-01-01"
+
+[assets]
+directory = "."          # .assetsignore says which files stay home
+
+[[durable_objects.bindings]]
+name = "RACES"
+class_name = "RaceRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RaceRoom"]
