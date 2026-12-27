@@ -7,7 +7,7 @@ window.LMO = {
 
   /* Where the game is hosted. Only used for the last level's QR code when you
      are playing on localhost or from a file, because a phone can't reach those. */
-  home: 'https://aayush0966.github.io/let-me-out/',
+  home: 'https://let-me-out.lowkeybuilds.dev/',
 
   /* Where the races are run: see server/. Leave it empty when the game and the server share an
      address, which is how `npm start` and `npm run deploy` do it. Fill it in when the game is on a

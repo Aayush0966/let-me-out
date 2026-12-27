@@ -8,7 +8,7 @@ His name is Fav. He's the favicon. Every level is one door and one silly trick, 
 
 ## Play
 
-**Play it here: https://aayush0966.github.io/let-me-out/**
+**Play it here: https://let-me-out.lowkeybuilds.dev/**
 
 Source: https://github.com/Aayush0966/let-me-out
 
@@ -151,7 +151,7 @@ Jump to any level with `#level=wall` or `#level=8` on the end of the address.
 
 On GitHub: **Settings → Pages → Deploy from a branch → `main`, `/ (root)`**.
 
-If your address isn't `https://aayush0966.github.io/let-me-out/`, change `home` in `js/config.js` and the `og:image` in `index.html`. The QR code uses the page's real address on its own, and only falls back to `home` when you're playing from localhost or a file.
+If your address isn't `https://let-me-out.lowkeybuilds.dev/`, change `home` in `js/config.js` and the `og:image` in `index.html`. The QR code uses the page's real address on its own, and only falls back to `home` when you're playing from localhost or a file.
 
 On your own, nothing you do leaves your computer. There's no server, so the phone and the computer talk by you typing a word.
 
@@ -163,7 +163,7 @@ Races need a server, so a plain static host like GitHub Pages hides the **race a
 npm run deploy
 ```
 
-It asks you to log in, then prints an address with the whole game on it, races included. To keep the game on GitHub Pages and only run the races there, put that address in `server` in `js/config.js`.
+It asks you to log in, then prints an address with the whole game on it, races included. `wrangler.toml` also claims the custom domain `let-me-out.lowkeybuilds.dev`, which is where the game lives: one address for the game and its races, so the **race a friend** button just works. To keep the game on GitHub Pages and only run the races there, put that address in `server` in `js/config.js`.
 
 Anywhere that runs Node works too: `npm install && npm start`, with `PORT` if you need one.
 

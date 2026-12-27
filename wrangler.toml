@@ -2,6 +2,12 @@
 name = "let-me-out"
 main = "server/worker.mjs"
 compatibility_date = "2026-01-01"
+workers_dev = true
+
+# The game's own address. Cloudflare makes the DNS record and certificate.
+routes = [
+  { pattern = "let-me-out.lowkeybuilds.dev", custom_domain = true },
+]
 
 [assets]
 directory = "."          # .assetsignore says which files stay home
