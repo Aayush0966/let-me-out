@@ -9,8 +9,10 @@ LMO.rooms.start = {
     g.put(h('h1.big', {}, 'let me out'), () => ({ x: 0, w: g.W, y: g.H * .11 })).style.fontWeight = 400;
 
     const yes = h('button.btn', { type: 'button' }, returning ? 'keep going' : 'ok'), no = h('button.btn', { type: 'button' }, returning ? 'start over' : 'no');
-    const row = g.put(h('div.row', {}, yes, no), () => ({ x: 0, w: g.W, y: g.G + (g.H - g.G) * .32 }));
-    for (const b of [yes, no]) { b.style.background = g.color; b.style.color = '#000'; }
+    const versus = h('button.btn', { type: 'button', hidden: !LMO.race.can }, 'race a friend');
+    const row = g.put(h('div.row', {}, yes, no, versus), () => ({ x: 0, w: g.W, y: g.G + (g.H - g.G) * .32 }));
+    versus.addEventListener('click', () => { sound.click(); LMO.race.open(); });
+    for (const b of [yes, no, versus]) { b.style.background = g.color; b.style.color = '#000'; }
 
     const begin = i => {
       g.scene(async s => { s.mood('happy'); await s.jump(null, { h: g.S * 12 }); g.won = true; LMO.enter(i); });
@@ -92,25 +94,30 @@ LMO.rooms.phone = {
   },
 };
 
+/* confetti(g) gives you a burst(x, y, n). */
+LMO.confetti = g => {
+  const { h, colors } = LMO, bits = [];
+  g.tick(dt => {
+    for (let i = bits.length - 1; i >= 0; i--) {
+      const b = bits[i]; b.vy += 1300 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+      b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
+      if (b.y > g.G) { b.el.remove(); bits.splice(i, 1); }
+    }
+  });
+  return (x, y, n = 26) => {
+    for (let i = 0; i < n; i++) {
+      const el = h('div.bit'); el.style.background = i % 3 ? colors[i % 14] : '#000';
+      g.world.append(el);
+      bits.push({ el, x, y, vx: (Math.random() - .5) * 700, vy: -300 - Math.random() * 600 });
+    }
+  };
+};
+
 /* Opened from a home screen. He made it. */
 LMO.rooms.home = {
   id: 'home', bare: true, title: 'free',
   start(g) {
-    const { h, sound, colors } = LMO, fav = g.fav, bits = [];
-    const burst = (x, y, n = 26) => {
-      for (let i = 0; i < n; i++) {
-        const el = h('div.bit'); el.style.background = i % 3 ? colors[i % 14] : '#000';
-        g.world.append(el);
-        bits.push({ el, x, y, vx: (Math.random() - .5) * 700, vy: -300 - Math.random() * 600 });
-      }
-    };
-    g.tick(dt => {
-      for (let i = bits.length - 1; i >= 0; i--) {
-        const b = bits[i]; b.vy += 1300 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
-        b.el.style.transform = `translate(${b.x}px, ${b.y}px)`;
-        if (b.y > g.G) { b.el.remove(); bits.splice(i, 1); }
-      }
-    });
+    const { h, sound } = LMO, fav = g.fav, burst = LMO.confetti(g);
     const lines = ['so this is what outside is like.', 'i can see a weather app from here.', 'the calculator says hi.', 'nobody closes a home screen.', 'i’m between the clock and the camera. prime spot.', 'do i have to DO something now? i’ve never had a job.', 'thank you. for the wi-fi thing especially.'];
     let n = 0;
     this.poke = () => {

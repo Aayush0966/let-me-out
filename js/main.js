@@ -95,6 +95,7 @@
   const boot = () => {
     if (query.has('plank')) return LMO.go('plank', { unit: LMO.clamp(+query.get('plank') || 5, 3, 7), color: colors[levels.findIndex(l => l.id === 'bridge')] });
     if (/^#phone/.test(location.hash)) return LMO.go('phone');
+    if (/^#race/i.test(location.hash) && LMO.race.can) return LMO.race.open();
     if (appy && query.has('home')) return LMO.go('home');
     if (jump) {
       history.replaceState(null, '', location.pathname);
@@ -109,7 +110,7 @@
     bc.onmessage = e => { if (e.data?.lmo?.kind === 'here') { clearTimeout(timer); bc.close(); location.replace('?plank=' + e.data.lmo.unit); } };
     bc.postMessage({ lmo: { kind: 'anyone' } });
   };
-  addEventListener('hashchange', () => { if (/^#phone/.test(location.hash)) location.reload(); });
+  addEventListener('hashchange', () => { if (/^#(phone|race)/i.test(location.hash)) location.reload(); });
 
   // Wait for the font so the first words aren't in the wrong voice.
   Promise.race([document.fonts?.load('24px "Jersey 10"'), new Promise(r => setTimeout(r, 1200))]).then(boot, boot);

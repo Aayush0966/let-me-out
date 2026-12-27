@@ -186,6 +186,139 @@ canvas { display: block; image-rendering: pixelated; }
 .note { font-size: clamp(22px, 2.2vw, 30px); text-align: center; line-height: 1.25; }
 .bit { width: calc(var(--u) * 2); height: calc(var(--u) * 2); }
 
+/* ---------- the race ---------- */
+
+#score, #leave { display: none; }
+.racing #map, .racing #hint { display: none; }
+.racing #score { display: flex; align-items: center; gap: 22px; min-width: 0; }
+.racing #leave { display: block; }
+#game.racing { --score: 24px; }
+.who { display: flex; align-items: center; gap: 5px; }
+.who canvas { width: var(--score); height: var(--score); margin-right: 3px; }
+.who b { font-weight: 400; color: var(--c); max-width: 7em; overflow: hidden; white-space: nowrap; margin-right: 4px; }
+.who.you canvas { outline: 3px solid #fff; }
+.away { opacity: .35; }
+/* a door you've won, and one you haven't */
+.who i, .doors i { width: 9px; height: 15px; box-shadow: inset 0 0 0 2px #555; }
+.who i.won { background: var(--c); box-shadow: none; }
+
+/* a sliver of sky around each of them, so a crowd at the door isn't one big blob */
+.racing .fav { filter: drop-shadow(var(--u) 0 var(--sky)) drop-shadow(calc(var(--u) * -1) 0 var(--sky)); }
+.fav .hat { position: absolute; left: 0; bottom: 87.5%; width: 100%; height: auto; }
+.tag { z-index: 6; transform: translateX(-50%); font-size: 22px; white-space: nowrap; pointer-events: none; }
+.doors { display: flex; gap: var(--u); transform: translateX(-50%); }
+.doors i { width: calc(var(--u) * 5); height: calc(var(--u) * 7); box-shadow: inset 0 0 0 var(--u) #000; }
+.doors i.won { background: #000; }
+.doors i.new { animation: pulse .5s steps(2) 6; }
+
+/* the lobby */
+.lobby { display: flex; align-items: center; justify-content: center; gap: 6vw; padding: 0 16px; }
+.lobby > div { display: grid; gap: clamp(8px, 2.2vh, 20px); justify-items: center; }
+.lobby .word { font-size: clamp(48px, min(16vw, 22vh), 170px); letter-spacing: .06em; padding-left: .46em; user-select: text; -webkit-user-select: text; }
+.lobby .qr { width: min(25vw, 36vh); height: auto; }
+.lobby .ticket { flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.lobby label { display: flex; align-items: center; gap: 10px; }
+.code input { width: 5em; text-transform: uppercase; }
+.code input::placeholder { text-transform: none; color: #767676; }
+.btn:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* the room's name, before the off, and who won, after it */
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 0 16px; pointer-events: none; }
+.intro .name { font-size: clamp(52px, min(11vw, 24vh), 170px); line-height: .85; overflow-wrap: anywhere; }
+.intro .count { font-size: clamp(56px, min(9vw, 18vh), 120px); line-height: 1; min-height: 1em; }
+
+/* the clue */
+.clue { cursor: default; align-content: center; gap: .3em; padding: .4em; font-size: clamp(18px, 1.9vw, 28px); line-height: 1; z-index: 4; container-type: size; }
+.clue[hidden], .work[hidden] { display: none; }
+.clue strong { font-weight: 400; font-size: clamp(34px, min(32cqw, 52cqh), 130px); line-height: .8; white-space: nowrap; }
+.clue em { font-style: normal; font-size: clamp(22px, min(13.5cqw, 30cqh), 46px); line-height: .95; text-wrap: balance; }
+.clue small { font-size: 1em; }
+.clue canvas { width: min(84cqw, 340px, 150cqh); }
+.unlit .clue canvas { width: auto; height: min(38cqw, 56cqh); }
+.clue.crooked { rotate: -2.5deg; }
+.clue.flip { animation: flip .35s steps(5); }
+.clue.falling { z-index: 11; animation: falling .7s steps(12) forwards; pointer-events: none; }
+@keyframes flip { 0% { scale: 0 1 } }
+@keyframes falling { to { translate: -30px 100vh; rotate: -40deg } }
+
+/* where the puzzle goes */
+.work { container-type: size; touch-action: manipulation; }
+.work.stun > * { opacity: .4; }
+.work .pad { height: 100%; width: min(100%, 105cqh); margin: 0 auto; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1.1fr 1fr 1fr; }
+.work .pad output, .work .pad button { font-size: clamp(26px, 15cqh, 64px); min-height: 0; line-height: 1; display: grid; place-items: center; }
+.work .pad output { letter-spacing: .3em; padding-left: .3em; }
+
+.wall { height: 100%; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-auto-rows: 1fr; gap: calc(var(--u) * 1.5); }
+.wall button { position: relative; min-width: 0; min-height: 0; box-shadow: inset 0 0 0 calc(var(--u) * .7) #000; }
+.wall button:hover { background: #fff; }
+.wall button:active { background: var(--next); }
+.wall canvas { --in: calc(var(--u) * 1.6); position: absolute; left: var(--in); top: var(--in); width: calc(100% - var(--in) * 2); height: calc(100% - var(--in) * 2); object-fit: contain; }
+.faces button { background: #fff; }
+.faces button:disabled { background: #000; opacity: 1; }
+.faces button:disabled canvas { opacity: .45; }
+
+.sheet { height: 100%; overflow-y: scroll; overscroll-behavior: contain; background: #fff; box-shadow: 0 0 0 var(--u) #000; scrollbar-color: #000 var(--sky); font-size: clamp(20px, 1.9vw, 27px); touch-action: pan-y; }
+.clause { display: flex; align-items: center; gap: .8em; min-height: 74px; padding: .3em .8em; border-bottom: 3px solid #000; }
+.clause b { font-weight: 400; font-size: 1.7em; width: 1.4em; flex: none; }
+.clause span { flex: 1; line-height: 1.05; }
+.clause button { width: 46px; height: 46px; flex: none; border: 5px solid #000; }
+.clause button:hover { background: var(--sky); }
+.clause button.ticked { background: #000; box-shadow: inset 0 0 0 6px #fff; }
+
+.night { z-index: 3; left: 0; top: 0; pointer-events: none; }
+.unlit { touch-action: none; }
+.unlit .work { touch-action: none; }
+.unlit .door { z-index: 4; }
+.thing { position: absolute; transform: translate(-50%, -50%); padding: var(--u); }
+.unlit .thing:focus-visible { outline: none; }
+.unlit .fav { --sky: #000; }
+
+.banner { position: absolute; width: min(94%, 620px); background: #fff; box-shadow: 0 0 0 var(--u) #000; padding: clamp(10px, 5cqh, 28px) 16px; text-align: center; font-size: clamp(22px, 2.3vw, 32px); }
+.banner p { margin-bottom: clamp(8px, 5cqh, 26px); }
+.banner .row { gap: 12px; }
+.banner .btn { font-size: .95em; }
+
+/* the tricks you play on each other */
+.tricks { display: flex; justify-content: center; gap: 14px; z-index: 6; }
+.tricks button { display: flex; align-items: center; gap: 10px; background: var(--sky); color: #000; padding: 10px 20px 11px 12px; font-size: clamp(20px, 2.2vw, 32px); }
+.tricks canvas { width: 42px; height: 42px; }
+.tricks button:hover { background: #fff; }
+.tricks button:disabled { background: none; color: #666; box-shadow: inset 0 0 0 2px #444; cursor: default; }
+.tricks button:disabled canvas { filter: invert(1); opacity: .35; }
+.tricks .plain { background: none; color: var(--sky); padding-left: 16px; }
+.tricks .plain:hover { background: none; color: #fff; }
+.toss { left: 0; top: 0; z-index: 8; pointer-events: none; }
+.world > .toss, .world > .padlock { width: auto; height: auto; }
+
+.cage, .bars { background: repeating-linear-gradient(90deg, #000 0 var(--u), transparent 0 calc(var(--u) * 4.75)); pointer-events: none; }
+.cage { z-index: 6; box-shadow: inset calc(var(--u) * -1) 0 #000, inset 0 calc(var(--u) * -1) #000; }
+.cage b { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 6); background: #000; color: var(--sky); font-weight: 400; font-size: calc(var(--u) * 6); line-height: 1; text-align: center; }
+.bars { z-index: 7; background-size: 100% 100%; background-image: repeating-linear-gradient(90deg, #000 0 calc(var(--u) * 3), transparent 0 calc(var(--u) * 12)); border-bottom: calc(var(--u) * 3) solid #000; animation: slam .25s steps(5); }
+.bars b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000; color: var(--sky); font-weight: 400; font-size: clamp(90px, 26vh, 220px); line-height: 1; padding: 0 .3em; }
+@keyframes slam { 0% { translate: 0 -100% } }
+.padlock { z-index: 6; animation: slam .3s steps(6); }
+.intro.slam { animation: slam .25s steps(5); }
+.intro.slam .name { font-size: clamp(84px, min(20vw, 34vh), 260px); }
+.racing .door .hole { z-index: 0; }
+
+@media (max-width: 700px) {
+  #game.racing { --score: 20px; }
+  .who { gap: 2px; }
+  .who b, .lobby .qr { display: none; }
+  .who i { width: 6px; height: 12px; }
+  .racing #score { gap: 9px; }
+  .tricks { gap: 8px; padding: 0 8px; }
+  .tricks button { flex-direction: column; gap: 4px; padding: 8px 6px 7px; flex: 1; max-width: 130px; font-size: 19px; }
+  .tricks canvas { width: 30px; height: 30px; }
+  .tag { font-size: 20px; }
+}
+@media (max-height: 460px) {
+  .tricks button { flex-direction: row; padding: 3px 10px 4px; }
+  .tricks canvas { width: 24px; height: 24px; }
+  .racing .row .btn { font-size: 21px; padding: .15em .8em .2em; }
+  .lobby .word { font-size: 60px; }
+}
+
 /* ---------- paper ---------- */
 
 #paper { display: none; }
@@ -209,5 +342,5 @@ canvas { display: block; image-rendering: pixelated; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shake, .crowd .hop, .pulse { animation: none; }
+  .shake, .crowd .hop, .pulse, .bars, .padlock, .clue.flip, .doors i.new { animation: none; }
 }

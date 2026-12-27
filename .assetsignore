@@ -1,0 +1,8 @@
+.*
+*.md
+*.json
+*.toml
+node_modules
+server
+test
+tools
