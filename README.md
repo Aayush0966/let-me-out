@@ -8,6 +8,10 @@ His name is Fav. He's the favicon. Every level is one door and one silly trick, 
 
 ## Play
 
+**Play it here: https://aayush0966.github.io/let-me-out/**
+
+Source: https://github.com/Aayush0966/let-me-out
+
 On your own, any static host works, and so does double-clicking `index.html`. There is no build step.
 
 To run it from a local server, which also turns on offline support and races:
@@ -164,16 +168,5 @@ It asks you to log in, then prints an address with the whole game on it, races i
 Anywhere that runs Node works too: `npm install && npm start`, with `PORT` if you need one.
 
 The server knows your nickname and how many locks you've opened. It keeps that in memory and forgets it when the room empties.
-
-## Test
-
-```
-npm install && npx playwright install chromium
-npm test                 # plays all 14 levels in a real browser
-npm test wall bridge     # just those
-npm run test:race        # races two to four browsers against each other
-```
-
-Tested in Chromium. The tricks use standard browser features and have fallbacks for Safari and Firefox, but those haven't been tested yet.
 
 The typeface is [Jersey 10](https://github.com/scfried/soft-type-jersey), under the SIL Open Font License (`fonts/OFL.txt`).

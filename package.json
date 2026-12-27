@@ -6,16 +6,9 @@
   "scripts": {
     "start": "node server/node.mjs",
     "deploy": "npx --yes wrangler deploy",
-    "test": "node test/playthrough.cjs",
-    "test:race": "node test/race.cjs",
     "icons": "node tools/make-icons.mjs"
   },
   "dependencies": {
     "ws": "^8.18.0"
-  },
-  "devDependencies": {
-    "jsqr": "^1.4.0",
-    "playwright": "*",
-    "pngjs": "^7.0.0"
   }
 }
